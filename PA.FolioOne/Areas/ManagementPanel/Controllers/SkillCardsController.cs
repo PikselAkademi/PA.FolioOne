@@ -19,6 +19,7 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
         {
             var model = await _context.SkillCards
                 .AsNoTracking()
+                .OrderBy(x => x.Order)
                 .ToListAsync();
 
             return View(model);
