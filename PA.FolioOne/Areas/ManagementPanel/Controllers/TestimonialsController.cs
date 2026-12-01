@@ -6,7 +6,7 @@ using PA.FolioOne.Models.Entities;
 
 namespace PA.FolioOne.Areas.ManagementPanel.Controllers
 {
-    [Area("ManagementPaanel")]
+    [Area("ManagementPanel")]
     public class TestimonialsController : Controller
     {
         private readonly FolioOneDbContext _context;
