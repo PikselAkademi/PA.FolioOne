@@ -77,6 +77,25 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
             if (model is null)
                 return Json(new { Success = false });
 
+            if (model.Items is null)
+                model.Items = new List<ResumeItem>();
+
+            await _context.Entry(model)
+                .Collection(x => x.Items!)
+                .LoadAsync();
+
+            _context.ResumeItems.RemoveRange(model.Items);
+
+            if (model.Skills is null)
+                model.Skills = new List<ResumeSkill>();
+
+            await _context.Entry(model)
+                .Collection(x => x.Skills!)
+                .LoadAsync();
+
+            _context.ResumeSkills.RemoveRange(model.Skills);
+
+
             var items = await _context.ResumeCategories
                 .Where(x => x.Order > model.Order)
                 .ToListAsync();

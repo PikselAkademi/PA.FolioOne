@@ -24,6 +24,7 @@ namespace PA.FolioOne.Models
         public DbSet<ResumePage> ResumePages { get; set; }
         public DbSet<ResumeCategory> ResumeCategories { get; set; }
         public DbSet<ResumeItem> ResumeItems { get; set; }
+        public DbSet<ResumeSkill> ResumeSkills { get; set; }
         public DbSet<ServicePage> ServicePages { get; set; }
         public DbSet<Service> Services { get; set; }
         public DbSet<ServiceDetail> ServiceDetails { get; set; }
