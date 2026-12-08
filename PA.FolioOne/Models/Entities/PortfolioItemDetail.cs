@@ -17,7 +17,6 @@ namespace PA.FolioOne.Models.Entities
         [Required]
         public string Description { get; set; } = string.Empty;
 
-        //Tags
         public DateTime? PortfolioDate { get; set; }
         public string? Client { get; set; }
         [Url]

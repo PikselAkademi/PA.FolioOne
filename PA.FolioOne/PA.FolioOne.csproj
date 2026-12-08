@@ -25,7 +25,6 @@
 
   <ItemGroup>
     <Folder Include="Areas\ManagementPanel\Data\" />
-    <Folder Include="Areas\ManagementPanel\Models\" />
   </ItemGroup>
 
 </Project>
