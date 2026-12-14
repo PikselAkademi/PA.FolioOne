@@ -124,5 +124,89 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
 
             return RedirectToAction(nameof(Detail), new { id = model.Id });
         }
+
+        public async Task<IActionResult> Edit(Guid id)
+        {
+            var model = await _context.PortfolioItems
+                .Where(x => x.Id == id)
+                .Include(x => x.Detail)
+                .FirstOrDefaultAsync();
+
+            if (model is null)
+                return RedirectToAction(nameof(Index));
+
+            ViewData["Categories"] = await GetCategoriesAsSelectList();
+            return View(model);
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(Guid id, PortfolioItem model, IFormFile? image)
+        {
+            if (!ModelState.IsValid)
+                ErrorOccured = true;
+
+            if (model.Detail is null)
+            {
+                ModelState.AddModelError("Detail", "Model detayı zorunludur!");
+                ErrorOccured = true;
+            }
+
+            if (model.Id != model.Detail?.Id)
+            {
+
+                ModelState.AddModelError("Id", "Model ID'si ile detay ID'si uyuşmuyor!");
+                //ModelState.AddModelError("Detail.Id", "Model ID'si ile detay ID'si uyuşmuyor!");
+                ErrorOccured = true;
+            }
+
+            if (ErrorOccured)
+            {
+                ViewData["Categories"] = await GetCategoriesAsSelectList();
+                ErrorOccured = false;
+                return View(model);
+            }
+
+            if (image is not null)
+            {
+                if (!string.IsNullOrWhiteSpace(model.ImageUrl))
+                    await FileUploader.DeleteAsync(_env, model.ImageUrl);
+
+                model.ImageUrl = await FileUploader.UploadAsync(_env, image);
+            }
+
+            _context.PortfolioItems.Update(model);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Detail), new { id = model.Id });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            var model = await _context.PortfolioItems
+                .Where(x => x.Id == id)
+                .Include(x => x.Detail)
+                .Include(x => x.Images)
+                .Include(x => x.Cards)
+                .Include(x => x.Tags)
+                .FirstOrDefaultAsync();
+
+            if (model is null)
+                return Json(new { Success = false, Message = "Model bulunamadı!" });
+
+            if (model.Images is not null && model.Images.Any())
+                return Json(new { Success = false, Message = "Önce resimleri silmelisiniz!" });
+
+            if (model.Cards is not null && model.Cards.Any())
+                return Json(new { Success = false, Message = "Önce kartları silmelisiniz!" });
+
+            if (model.Tags is not null && model.Tags.Any())
+                return Json(new { Success = false, Message = "Önce etiketleri silmelisiniz!" });
+
+            _context.PortfolioItems.Remove(model);
+            await _context.SaveChangesAsync();
+
+            return Json(new { Success = true });
+        }
     }
 }
