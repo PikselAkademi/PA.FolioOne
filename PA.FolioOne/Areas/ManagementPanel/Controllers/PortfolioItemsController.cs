@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using KB.ABZ.WebUi.Utils;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using PA.FolioOne.Areas.ManagementPanel.Models.ViewModels;
@@ -12,6 +13,16 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
     {
         private readonly FolioOneDbContext _context;
         private readonly IWebHostEnvironment _env;
+
+        private bool _errorOccured;
+        private bool ErrorOccured
+        {
+            get => _errorOccured;
+            set
+            {
+                _errorOccured = value;
+            }
+        }
 
         public PortfolioItemsController(
             FolioOneDbContext context,
@@ -55,12 +66,7 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
 
         public async Task<IActionResult> Create()
         {
-            var categories = await _context.PortfolioCategories
-                .AsNoTracking()
-                .ToListAsync();
-
-            ViewData["Categories"] =
-                new SelectList(categories, "Id", "Title");
+            ViewData["Categories"] = await GetCategoriesAsSelectList();
 
             Guid id = Guid.NewGuid();
             var model = new PortfolioItem
@@ -72,6 +78,51 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
                 }
             };
             return View(model);
+        }
+
+        private async Task<SelectList> GetCategoriesAsSelectList()
+        {
+            var categories = await _context.PortfolioCategories
+                .AsNoTracking()
+                .ToListAsync();
+
+            return new SelectList(categories, "Id", "Title");
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(PortfolioItem model, IFormFile image)
+        {
+            if (!ModelState.IsValid)
+                ErrorOccured = true;
+
+            if (model.Detail is null)
+            {
+                ModelState.AddModelError("Detail", "Model detayı zorunludur!");
+                ErrorOccured = true;
+            }
+
+            if (model.Id != model.Detail?.Id)
+            {
+
+                ModelState.AddModelError("Id", "Model ID'si ile detay ID'si uyuşmuyor!");
+                //ModelState.AddModelError("Detail.Id", "Model ID'si ile detay ID'si uyuşmuyor!");
+                ErrorOccured = true;
+            }
+
+            if (ErrorOccured)
+            {
+                ViewData["Categories"] = await GetCategoriesAsSelectList();
+                ErrorOccured = false;
+                return View(model);
+            }
+
+            if (image is not null)
+                model.ImageUrl = await FileUploader.UploadAsync(_env, image);
+
+            await _context.PortfolioItems.AddAsync(model);
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Detail), new { id = model.Id });
         }
     }
 }
