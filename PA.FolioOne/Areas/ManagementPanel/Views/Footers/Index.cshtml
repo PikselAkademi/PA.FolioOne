@@ -5,29 +5,37 @@
         <h5 class="mb-0">Footer Düzenle</h5>
     </div>
     <div class="card-body">
-        <form asp-area="ManagementPanel" asp-controller="Footers" asp-action="Update" 
-            method="post" enctype="multipart/form-data">
+        <form asp-area="ManagementPanel" asp-controller="Footers" asp-action="Update"
+              method="post" enctype="multipart/form-data">
 
             @Html.AntiForgeryToken()
 
             <div class="mb-6" asp-validation-summary="All" style="color:red;"></div>
 
+          @*   <input type="hidden" name="Id" value="@Model.Id" />
+            <input type="hidden" asp-for="Id" />
+            @Html.Hidden("Id", Model.Id) *@
+            @Html.HiddenFor(x => x.Id)
+
             <div class="mb-6">
-                <label class="form-label" ></label>
-                <input type="text" class="form-control" id="basic-default-fullname" placeholder="John Doe">
+                <label class="form-label" asp-for="CreditText"></label>
+                <input type="text" class="form-control" asp-for="CreditText">
+                <span asp-validation-for="CreditText" class="text-danger"></span>
             </div>
 
             <div class="mb-6">
-                <label class="form-label" for="basic-default-fullname">Full Name</label>
-                <input type="text" class="form-control" id="basic-default-fullname" placeholder="John Doe">
+                <label class="form-label" asp-for="CreditLink"></label>
+                <input type="text" class="form-control" asp-for="CreditLink">
+                <span asp-validation-for="CreditLink" class="text-danger"></span>
             </div>
 
             <div class="mb-6">
-                <label class="form-label" for="basic-default-fullname">Full Name</label>
-                <input type="text" class="form-control" id="basic-default-fullname" placeholder="John Doe">
+                <label class="form-label" asp-for="Copyright"></label>
+                <input type="text" class="form-control" asp-for="Copyright">
+                <span asp-validation-for="Copyright" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">Send</button>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
         </form>
     </div>
 </div>
