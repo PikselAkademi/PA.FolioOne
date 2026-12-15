@@ -33,10 +33,11 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(SocialLink model)
         {
+            ModelState.Remove("Order");
             if (!ModelState.IsValid)
                 return View(model);
 
-            var order = await _context.SocialLinks.MaxAsync(x => x.Order);
+            var order = await _context.SocialLinks.MaxAsync(x => (byte?)x.Order) ?? 0;
 
             model.Id = Guid.NewGuid();
             model.Order = (byte)(order + 1);
