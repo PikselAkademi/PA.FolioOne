@@ -37,16 +37,16 @@
 
                                 @if (item.Order > 1)
                                 {
-                                    <a class="btn">
+                                    <button class="btn" onclick="MoveUp('@(item.Id)')">
                                         <i class="icon-base bx bx-arrow-to-top me-1"></i>
-                                    </a>
+                                    </button>
                                 }
 
                                 @if (item.Order < Model.Count)
                                 {
-                                    <a class="btn">
+                                    <button class="btn" onclick="MoveDown('@(item.Id)')">
                                         <i class="icon-base bx bx-arrow-to-bottom me-1"></i>
-                                    </a>
+                                    </button>
                                 }
 
                                
@@ -104,6 +104,11 @@
                             icon: "success",
                             title: "Yukarı Taşındı"
                         });
+
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 2000);
+                        
                     }
                     else {
                         Swal.fire({
@@ -120,6 +125,39 @@
                     });
                 }
 
+            });
+        }
+
+
+        function MoveDown(id){
+            $.ajax({
+               url: "/ManagementPanel/SocialLinks/MoveDown/" + id,
+               type: "POST",
+               success: function(e) {
+                    if(e.success){
+                        Swal.fire({
+                            icon: "success",
+                            title: "Aşağı Taşındı"
+                        });
+
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 2000);
+                    }
+                    else{
+                        Swal.fire({
+                            icon: "error",
+                            title: "Bir Sorun Oluştu!",
+                            text: e.message
+                        });
+                    }
+               },
+                error: function(){
+                      Swal.fire({
+                            icon: "error",
+                            title: "Bir Sorun Oluştu!",
+                      });
+                }
             });
         }
     </script>
