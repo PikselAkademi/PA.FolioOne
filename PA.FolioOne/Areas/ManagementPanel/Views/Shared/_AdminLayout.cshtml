@@ -31,7 +31,6 @@
                         </div>
                     </div>
                     <!-- / Content -->
-
                     <!-- Footer -->
                     <partial name="_Footer" />
                     <!-- / Footer -->
@@ -48,6 +47,8 @@
     </div>
     <!-- / Layout wrapper -->
 
-   <partial name="_Scripts" />
+    <partial name="_Scripts" />
+
+    @await RenderSectionAsync("Scripts", false)
 </body>
 </html>
