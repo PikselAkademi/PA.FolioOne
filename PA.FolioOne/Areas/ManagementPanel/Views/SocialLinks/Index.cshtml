@@ -31,9 +31,9 @@
                                     <i class="icon-base bx bx-edit-alt me-1"></i> Düzenle
                                 </a>
 
-                                <a class="btn" href="javascript:void(0);">
-                                    <i class="icon-base bx bx-trash me-1"></i> Delete
-                                </a>
+                                <button class="btn" onclick='Delete("@(item.Id)", this)'>
+                                    <i class="icon-base bx bx-trash me-1"></i> Sil
+                                </button>
 
                                 @if (item.Order > 1)
                                 {
@@ -65,18 +65,30 @@
     <script>
         function Delete(id, elem) {
             $.ajax({
-                Method: "POST",
-                Url: "/ManagementPanel/SocialLinks/Delete/" + id,
+                url: "/ManagementPanel/SocialLinks/Delete/" + id,
+                type: "POST",
                 success: function(e) {
                     if (e.success) {
                         $(elem).closest("tr").remove();
+                        Swal.fire({
+                            icon: "success",
+                            title: "Silindi"
+                        });
                     }
                     else {
-                        alert(e.message);
+                        Swal.fire({
+                            icon: "error",
+                            title: "Bir Sorun Oluştu!",
+                            text: e.message
+                        });
                     }
                 },
-                error: function() {
-                    alert("Bir hata oluştu.");
+                error: function(e) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Bir Sorun Oluştu!",
+                        text: "Bir şeyler ters gitti!"
+                    });
                 }
             })
         }
