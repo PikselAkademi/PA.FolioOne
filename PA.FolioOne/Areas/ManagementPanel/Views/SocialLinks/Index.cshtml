@@ -92,5 +92,35 @@
                 }
             })
         }
+
+
+        function MoveUp(id) {
+            $.ajax({
+                url: "/ManagementPanel/SocialLinks/MoveUp/" + id,
+                type: "POST",
+                success: function(e) {
+                    if (e.success) {
+                        Swal.fire({
+                            icon: "success",
+                            title: "Yukarı Taşındı"
+                        });
+                    }
+                    else {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Bir Sorun Oluştu!",
+                            text: e.message
+                        });
+                    }
+                },
+                error: function(){
+                    Swal.fire({
+                        icon: "error",
+                        title: "Bir Sorun Oluştu!",
+                    });
+                }
+
+            });
+        }
     </script>
 }
