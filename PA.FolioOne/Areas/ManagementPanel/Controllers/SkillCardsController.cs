@@ -38,7 +38,7 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
 
             model.Id = Guid.NewGuid();
 
-            var maxOrder = await _context.SkillCards.MaxAsync(x => x.Order);
+            var maxOrder = await _context.SkillCards.MaxAsync(x => (byte?)x.Order) ?? 0;
 
             model.Order = (byte)(maxOrder + 1);
 
