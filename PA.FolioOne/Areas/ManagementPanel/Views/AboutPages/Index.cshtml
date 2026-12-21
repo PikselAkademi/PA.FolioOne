@@ -1,0 +1,209 @@
+﻿@model AboutPage
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Hakkımızda Sayfası Düzenle</h5>
+    </div>
+    <div class="card-body">
+        <form asp-area="ManagementPanel" asp-controller="AboutPages" asp-action="Update"
+              method="post" enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div class="mb-6" asp-validation-summary="All" style="color:red;"></div>
+
+            @Html.HiddenFor(x => x.Id)
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="PageTitle"></label>
+                <input type="text" class="form-control" asp-for="PageTitle">
+                <span asp-validation-for="PageTitle" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="PageDescription"></label>
+                <textarea class="form-control" asp-for="PageDescription"></textarea>
+                <span asp-validation-for="PageDescription" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="UpperTitle"></label>
+                <input type="text" class="form-control" asp-for="UpperTitle">
+                <span asp-validation-for="UpperTitle" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Title"></label>
+                <input type="text" class="form-control" asp-for="Title">
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Description"></label>
+                <textarea class="form-control" asp-for="Description"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="LeftButtonText"></label>
+                <input type="text" class="form-control" asp-for="LeftButtonText">
+                <span asp-validation-for="LeftButtonText" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="LeftButtonUrl"></label>
+                <input type="text" class="form-control" asp-for="LeftButtonUrl">
+                <span asp-validation-for="LeftButtonUrl" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="RightButtonText"></label>
+                <input type="text" class="form-control" asp-for="RightButtonText">
+                <span asp-validation-for="RightButtonText" class="text-danger"></span>
+            </div>
+
+            @Html.HiddenFor(x => x.RightButtonUrl)
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="RightButtonFile"></label>
+                @* <input type="file" class="form-control" asp-for="RightButtonFile"> *@
+                <input type="file" class="form-control" name="RightButtonFile">
+                <span asp-validation-for="RightButtonFile" class="text-danger"></span>
+            </div>
+
+            @Html.HiddenFor(x => x.ImageUrl)
+
+            <div class="mb-6">
+                <img src="@Model.ImageUrl" width="250" alt="Yüklü ImageUrl görseli" />
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="ImageFile"></label>
+                <input type="file" class="form-control" name="ImageFile">
+                <span asp-validation-for="ImageFile" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6 form-switch">
+                <input type="checkbox" class="form-check-input" asp-for="ShowSkillCards">
+                <label class="form-label" asp-for="ShowSkillCards"></label>
+                <span asp-validation-for="ShowSkillCards" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6 form-switch">
+                <input type="checkbox" class="form-check-input" asp-for="ShowTimeLine">
+                <label class="form-label" asp-for="ShowTimeLine"></label>
+                <span asp-validation-for="ShowTimeLine" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="BadgeTitle"></label>
+                <input type="text" class="form-control" asp-for="BadgeTitle">
+                <span asp-validation-for="BadgeTitle" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6 form-switch">
+                <input type="checkbox" class="form-check-input" asp-for="ShowBadges">
+                <label class="form-label" asp-for="ShowBadges"></label>
+                <span asp-validation-for="ShowBadges" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="SkillTitle"></label>
+                <input type="text" class="form-control" asp-for="SkillTitle">
+                <span asp-validation-for="SkillTitle" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="SkillDescription"></label>
+                <textarea class="form-control" asp-for="SkillDescription"></textarea>
+                <span asp-validation-for="SkillDescription" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6 form-switch">
+                <input type="checkbox" class="form-check-input" asp-for="ShowSkills">
+                <label class="form-label" asp-for="ShowSkills"></label>
+                <span asp-validation-for="ShowSkills" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Stat1Value"></label>
+                <input type="number" class="form-control" asp-for="Stat1Value">
+                <span asp-validation-for="Stat1Value" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Stat1Symbol"></label>
+                <input type="text" class="form-control" asp-for="Stat1Symbol" max="1">
+                <span asp-validation-for="Stat1Symbol" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Stat1Title"></label>
+                <input type="text" class="form-control" asp-for="Stat1Title">
+                <span asp-validation-for="Stat1Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Stat2Value"></label>
+                <input type="number" class="form-control" asp-for="Stat2Value">
+                <span asp-validation-for="Stat2Value" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Stat2Symbol"></label>
+                <input type="text" class="form-control" asp-for="Stat2Symbol" max="1">
+                <span asp-validation-for="Stat2Symbol" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Stat2Title"></label>
+                <input type="text" class="form-control" asp-for="Stat2Title">
+                <span asp-validation-for="Stat2Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Stat3Value"></label>
+                <input type="number" class="form-control" asp-for="Stat3Value">
+                <span asp-validation-for="Stat3Value" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Stat3Symbol"></label>
+                <input type="text" class="form-control" asp-for="Stat3Symbol" max="1">
+                <span asp-validation-for="Stat3Symbol" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Stat3Title"></label>
+                <input type="text" class="form-control" asp-for="Stat3Title">
+                <span asp-validation-for="Stat3Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6 form-switch">
+                <input type="checkbox" class="form-check-input" asp-for="ShowStats">
+                <label class="form-label" asp-for="ShowStats"></label>
+                <span asp-validation-for="ShowStats" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="TestimonialTitle"></label>
+                <input type="text" class="form-control" asp-for="TestimonialTitle">
+                <span asp-validation-for="TestimonialTitle" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="TestimonialDescription"></label>
+                <textarea class="form-control" asp-for="TestimonialDescription"></textarea>
+                <span asp-validation-for="TestimonialDescription" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6 form-switch">
+                <input type="checkbox" class="form-check-input" asp-for="ShowTestimonials">
+                <label class="form-label" asp-for="ShowTestimonials"></label>
+                <span asp-validation-for="ShowTestimonials" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+        </form>
+    </div>
+</div>
