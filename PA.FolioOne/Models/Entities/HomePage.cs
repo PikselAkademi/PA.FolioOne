@@ -51,9 +51,9 @@ namespace PA.FolioOne.Models.Entities
         [NotMapped]
         public IFormFile? ImageFile { get; set; }
 
-        [DisplayName("Yüzen Öğe 1 Metni")]
+        [DisplayName("Öne Çıkan Metin 1")]
         public string? FloatingItem1Text { get; set; }
-        [DisplayName("Yüzen Öğe 1 İkon Sınıfı")]
+
         public string? FloatingItem1IconClass { get; set; }
 
         [DisplayName("Yüzen Öğe 2 Metni")]

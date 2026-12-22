@@ -1,0 +1,239 @@
+﻿@model PortfolioItem
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Portfolyo Öğesi Ekle</h5>
+    </div>
+    <div class="card-body">
+        <form asp-area="ManagementPanel" asp-controller="PortfolioItems" asp-action="Create"
+              method="post" enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            @Html.HiddenFor(x => x.Id)
+            @Html.HiddenFor(x => x.Detail!.Id)
+
+            <div class="mb-6" asp-validation-summary="All" style="color:red;"></div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="ImageUrl"></label>
+                <input type="file" class="form-control" name="image">
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Title"></label>
+                <input type="text" class="form-control" asp-for="Title">
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Subtitle"></label>
+                <input type="text" class="form-control" asp-for="Subtitle">
+                <span asp-validation-for="Subtitle" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="CategoryId"></label>
+
+                <select class="form-select" asp-for="CategoryId"
+                        asp-items="@(ViewData["Categories"] as SelectList)"></select>
+
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <hr />
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Detail.Title"></label>
+                <input type="text" class="form-control" asp-for="Detail.Title">
+                <span asp-validation-for="Detail.Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Detail.Description"></label>
+                <textarea class="form-control" asp-for="Detail.Description"></textarea>
+                <span asp-validation-for="Detail.Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Detail.PortfolioDate"></label>
+                <input type="datetime-local" class="form-control" asp-for="Detail.PortfolioDate">
+                <span asp-validation-for="Detail.PortfolioDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Detail.Client"></label>
+                <input type="text" class="form-control" asp-for="Detail.Client">
+                <span asp-validation-for="Detail.Client" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Detail.PortfolioUrl"></label>
+                <input type="text" class="form-control" asp-for="Detail.PortfolioUrl">
+                <span asp-validation-for="Detail.PortfolioUrl" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Detail.FeaturesTitle"></label>
+                <input type="text" class="form-control" asp-for="Detail.FeaturesTitle">
+                <span asp-validation-for="Detail.FeaturesTitle" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Detail.Features"></label>
+                <textarea class="form-control" asp-for="Detail.Features"></textarea>
+                <span asp-validation-for="Detail.Features" class="text-danger"></span>
+            </div>
+
+            <div class="mb-6">
+                <label class="form-label" asp-for="Detail.Content"></label>
+                <textarea class="form-control" asp-for="Detail.Content" id="DetailContent"></textarea>
+                <span asp-validation-for="Detail.Content" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.0.0/super-build/ckeditor.js"></script>
+    <script>
+        (function() {
+            const editors = [
+                { id: '@Html.Id("DetailContent")', placeholder: 'İçerik Giriniz...' }
+            ];
+
+            const buildConfig = (placeholder) => ({
+                toolbar: {
+                    items: [
+                        'exportPDF', 'exportWord', '|',
+                        'findAndReplace', 'selectAll', '|',
+                        'heading', '|',
+                        'bold', 'italic', 'strikethrough', 'underline', 'code', 'subscript', 'superscript', 'removeFormat', '|',
+                        'bulletedList', 'numberedList', 'todoList', '|',
+                        'outdent', 'indent', '|',
+                        'undo', 'redo',
+                        '-',
+                        'fontSize', 'fontFamily', 'fontColor', 'fontBackgroundColor', 'highlight', '|',
+                        'alignment', '|',
+                        'link', 'uploadImage', 'blockQuote', 'insertTable', 'mediaEmbed', 'codeBlock', 'htmlEmbed', '|',
+                        'specialCharacters', 'horizontalLine', 'pageBreak', '|',
+                        'textPartLanguage', '|',
+                        'sourceEditing'
+                    ],
+                    shouldNotGroupWhenFull: true
+                },
+                list: {
+                    properties: {
+                        styles: true,
+                        startIndex: true,
+                        reversed: true
+                    }
+                },
+                heading: {
+                    options: [
+                        { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
+                        { model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1' },
+                        { model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2' },
+                        { model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3' },
+                        { model: 'heading4', view: 'h4', title: 'Heading 4', class: 'ck-heading_heading4' },
+                        { model: 'heading5', view: 'h5', title: 'Heading 5', class: 'ck-heading_heading5' },
+                        { model: 'heading6', view: 'h6', title: 'Heading 6', class: 'ck-heading_heading6' }
+                    ]
+                },
+                placeholder: placeholder || 'İçerik',
+                fontFamily: {
+                    options: [
+                        'default',
+                        'Arial, Helvetica, sans-serif',
+                        'Courier New, Courier, monospace',
+                        'Georgia, serif',
+                        'Lucida Sans Unicode, Lucida Grande, sans-serif',
+                        'Tahoma, Geneva, sans-serif',
+                        'Times New Roman, Times, serif',
+                        'Trebuchet MS, Helvetica, sans-serif',
+                        'Verdana, Geneva, sans-serif'
+                    ],
+                    supportAllValues: true
+                },
+                fontSize: {
+                    options: [10, 12, 14, 'default', 18, 20, 22],
+                    supportAllValues: true
+                },
+                htmlSupport: {
+                    allow: [{
+                        name: /.*/,
+                        attributes: true,
+                        classes: true,
+                        styles: true
+                    }]
+                },
+                htmlEmbed: {
+                    showPreviews: true
+                },
+                link: {
+                    decorators: {
+                        addTargetToExternalLinks: true,
+                        defaultProtocol: 'https://',
+                        toggleDownloadable: {
+                            mode: 'manual',
+                            label: 'Downloadable',
+                            attributes: {
+                                download: 'file'
+                            }
+                        }
+                    }
+                },
+                mention: {
+                    feeds: [{
+                        marker: '$',
+                        feed: [
+                            '$apple', '$bears', '$brownie', '$chocolate', '$cookies', '$cupcakes', '$donut', '$eclair', '$fudge',
+                            '$gingerbread', '$honey', '$ice cream', '$jelly', '$kitkat', '$lemon', '$muffin', '$nut', '$oreo', '$pie',
+                            '$quince', '$raspberry', '$strawberry', '$tart', '$upside down cake', '$vanilla', '$waffle', '$yogurt', '$zucchini'
+                        ],
+                        minimumCharacters: 1
+                    }]
+                },
+                removePlugins: [
+                    'AIAssistant',
+                    'CKBox',
+                    'CKFinder',
+                    'EasyImage',
+                    'RealTimeCollaborativeComments',
+                    'RealTimeCollaborativeTrackChanges',
+                    'RealTimeCollaborativeRevisionHistory',
+                    'PresenceList',
+                    'Comments',
+                    'TrackChanges',
+                    'TrackChangesData',
+                    'RevisionHistory',
+                    'Pagination',
+                    'WProofreader',
+                    'MathType',
+                    'SlashCommand',
+                    'Template',
+                    'DocumentOutline',
+                    'FormatPainter',
+                    'TableOfContents',
+                    'PasteFromOfficeEnhanced',
+                    'CaseChange'
+                ]
+            });
+
+            editors.forEach(editor => {
+                const element = document.getElementById(editor.id);
+                if (!element || !(window.CKEDITOR && CKEDITOR.ClassicEditor)) {
+                    return;
+                }
+
+                CKEDITOR.ClassicEditor.create(element, buildConfig(editor.placeholder))
+                    .catch(err => console.error('CKEditor init error', err));
+            });
+        })();
+    </script>
+}

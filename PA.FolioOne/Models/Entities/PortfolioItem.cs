@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
-using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -12,11 +11,9 @@ namespace PA.FolioOne.Models.Entities
 
         [ValidateNever] public string? ImageUrl { get; set; }
 
-        [DisplayName("")]
         [Required]
         public string Title { get; set; } = string.Empty;
 
-        [DisplayName("")]
         [Required]
         public string Subtitle { get; set; } = string.Empty;
 

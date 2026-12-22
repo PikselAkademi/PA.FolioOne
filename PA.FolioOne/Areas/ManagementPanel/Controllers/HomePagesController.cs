@@ -38,21 +38,11 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
             return View(model);
         }
 
-        public async Task<IActionResult> Update()
-        {
-            var model = await _context.HomePages.FirstOrDefaultAsync();
-
-            if (model is null)
-                return RedirectToAction(nameof(Index));
-
-            return View(model);
-        }
-
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Update(HomePage model)
         {
             if (!ModelState.IsValid)
-                return View(model);
+                return View(nameof(Index), model);
 
             if (model.ImageFile is not null)
             {
