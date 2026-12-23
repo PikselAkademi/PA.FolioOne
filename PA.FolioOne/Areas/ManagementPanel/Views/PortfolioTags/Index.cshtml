@@ -2,8 +2,10 @@
     <div class="card-header d-flex justify-content-between align-items-center">
         <h5 class="mb-0">Portfolyo Etiketleri</h5>
 
-        <button class="btn btn-primary float-end" 
-            data-bs-toggle="modal" data-bs-target="#addNew">Yeni Ekle</button>
+        <button class="btn btn-primary float-end"
+                data-bs-toggle="modal" data-bs-target="#addNew">
+            Yeni Ekle
+        </button>
     </div>
     <div class="card-body">
         <div class="table-responsive text-nowrap">
@@ -43,7 +45,7 @@
                 <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">
                     Kapat
                 </button>
-                <button type="button" class="btn btn-primary">Kaydet</button>
+                <button type="button" class="btn btn-primary" onclick="AddNew()">Kaydet</button>
             </div>
         </div>
     </div>
@@ -82,20 +84,24 @@
             })
         }
 
-        $(document).ready(function() {
+        function LoadTags() {
             $.ajax({
                 url: "/ManagementPanel/PortfolioTags/GetAllTags",
                 type: "GET",
-                success: function(e){
+                success: function(e) {
                     $("#tbody").html(e);
                 },
-                error: function(){
+                error: function() {
                     Swal.fire({
                         icon: "error",
                         title: "Bir Sorun Oluştu!"
                     })
                 }
             });
+        }
+
+        $(document).ready(function() {
+            LoadTags();
         });
 
         function AddNew() {
@@ -107,11 +113,14 @@
                 data: { tagName: tName },
                 success: function(e) {
                     if (e.success) {
-                        //ekleme yapılacak
+                        $("#addNew").modal("hide");
+
                         Swal.fire({
                             icon: "success",
                             title: "Etiket eklendi!"
                         });
+
+                        LoadTags();
                     }
                     else {
                         Swal.fire({
