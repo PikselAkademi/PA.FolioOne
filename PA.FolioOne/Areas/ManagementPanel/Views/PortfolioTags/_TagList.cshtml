@@ -1,0 +1,19 @@
+﻿@model List<PortfolioTag>
+
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@item.Name</td>
+        <td>
+            <button class="btn">
+                <i class="icon-base bx bx-edit-alt me-1"></i> Düzenle
+            </button>
+
+            <button class="btn" onclick='Delete("@(item.Id)", this)'>
+                <i class="icon-base bx bx-trash me-1"></i> Sil
+            </button>
+
+        </td>
+    </tr>
+}
+ 

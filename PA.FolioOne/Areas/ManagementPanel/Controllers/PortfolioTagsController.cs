@@ -6,11 +6,11 @@ using PA.FolioOne.Models.Entities;
 namespace PA.FolioOne.Areas.ManagementPanel.Controllers
 {
     [Area("ManagementPanel")]
-    public class PortfolioTags : Controller
+    public class PortfolioTagsController : Controller
     {
         private readonly FolioOneDbContext _context;
 
-        public PortfolioTags(FolioOneDbContext context)
+        public PortfolioTagsController(FolioOneDbContext context)
         {
             _context = context;
         }

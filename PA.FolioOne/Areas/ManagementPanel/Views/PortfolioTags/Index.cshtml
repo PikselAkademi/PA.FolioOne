@@ -1,0 +1,74 @@
+﻿<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Portfolyo Etiketleri</h5>
+
+        <button class="btn btn-primary float-end">Yeni Ekle</button>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive text-nowrap">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Başlık</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody" class="table-border-bottom-0">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+        function Delete(id, elem) {
+            $.ajax({
+                url: "/ManagementPanel/PortfolioTags/Delete/" + id,
+                type: "POST",
+                success: function(e) {
+                    if (e.success) {
+                        $(elem).closest("tr").remove();
+                        Swal.fire({
+                            icon: "success",
+                            title: "Silindi"
+                        });
+                    }
+                    else {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Bir Sorun Oluştu!",
+                            text: e.message
+                        });
+                    }
+                },
+                error: function(e) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Bir Sorun Oluştu!",
+                        text: "Bir şeyler ters gitti!"
+                    });
+                }
+            })
+        }
+
+        $(document).ready(function() {
+            $.ajax({
+                url: "/ManagementPanel/PortfolioTags/GetAllTags",
+                type: "GET",
+                success: function(e){
+                    $("#tbody").html(e);
+                },
+                error: function(){
+                    Swal.fire({
+                        icon: "error",
+                        title: "Bir Sorun Oluştu!"
+                    })
+                }
+            });
+        });
+
+    </script>
+}

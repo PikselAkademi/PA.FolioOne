@@ -80,13 +80,16 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
             return View(model);
         }
 
-        private async Task<SelectList> GetCategoriesAsSelectList()
+        private async Task<SelectList> GetCategoriesAsSelectList(Guid? selectedId = null)
         {
             var categories = await _context.PortfolioCategories
                 .AsNoTracking()
                 .ToListAsync();
 
-            return new SelectList(categories, "Id", "Title");
+            if (selectedId != null && selectedId != Guid.Empty)
+                return new SelectList(categories, "Id", "Title", selectedId);
+            else
+                return new SelectList(categories, "Id", "Title");
         }
 
         [HttpPost, ValidateAntiForgeryToken]
@@ -135,7 +138,7 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
             if (model is null)
                 return RedirectToAction(nameof(Index));
 
-            ViewData["Categories"] = await GetCategoriesAsSelectList();
+            ViewData["Categories"] = await GetCategoriesAsSelectList(model.CategoryId);
             return View(model);
         }
 
@@ -161,7 +164,7 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
 
             if (ErrorOccured)
             {
-                ViewData["Categories"] = await GetCategoriesAsSelectList();
+                ViewData["Categories"] = await GetCategoriesAsSelectList(model.CategoryId);
                 ErrorOccured = false;
                 return View(model);
             }
