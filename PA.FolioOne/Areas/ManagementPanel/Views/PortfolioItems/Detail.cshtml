@@ -6,6 +6,8 @@
 
         <div class="float-end">
             <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Düzenle</a>
+
+            <a class="btn btn-primary" asp-controller="PortfolioItemTags" asp-action="Index" asp-route-id="@Model.Id">Etiketler</a>
         </div>
     </div>
     <div class="card-body row">

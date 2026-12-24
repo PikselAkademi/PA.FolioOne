@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using PA.FolioOne.Models;
 using PA.FolioOne.Models.Entities;
@@ -31,7 +30,8 @@ namespace PA.FolioOne.Areas.ManagementPanel.Controllers
                 .AsNoTracking()
                 .ToListAsync();
 
-            ViewData["Tags"] = new SelectList(tags, "Id", "Name");
+            //ViewData["Tags"] = new SelectList(tags, "Id", "Name");
+            ViewData["Tags"] = tags;
 
             return View(model);
         }

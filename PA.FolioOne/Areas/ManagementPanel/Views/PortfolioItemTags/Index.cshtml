@@ -1,0 +1,62 @@
+﻿@model PortfolioItem
+
+@{
+    List<PortfolioTag> tags = Model.Tags?.ToList() ?? new List<PortfolioTag>();
+
+    List<PortfolioTag> allTags =
+        ViewData["Tags"] as List<PortfolioTag> ?? new List<PortfolioTag>();
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Etiketler (@(Model.Title))</h5>
+
+        <div class="float-end">
+            <select class="form-select" id="sTag">
+                <option value="0">Seçiniz...</option>
+                @foreach (var item in allTags)
+                {
+                    if (!tags.Exists(x => x.Id == item.Id))
+                    {
+                        <option value="@item.Id">@item.Name</option>
+                    }
+                }
+            </select>
+
+            <button class="btn btn-primary" onclick="">Ekle</button>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive text-nowrap">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Başlık</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody class="table-border-bottom-0">
+                    @foreach (var item in tags)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>
+                                <button class="btn" onclick='Delete("@(item.Id)", this)'>
+                                    <i class="icon-base bx bx-trash me-1"></i> Sil
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+
+    </script>
+}
