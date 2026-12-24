@@ -52,6 +52,34 @@
 </div>
 
 
+<div class="modal fade" id="update" tabindex="-1" style="display: none;" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateTitle">Etiket Düzenle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col mb-6">
+                        <label for="uTagName" class="form-label">Etiket Adı</label>
+                        <input type="text" id="uTagName" name="tagName" class="form-control">
+
+                        <input type="hidden" id="uId" name="id">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">
+                    Kapat
+                </button>
+                <button type="button" class="btn btn-primary" onclick="SaveUpdate()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 @section Scripts {
     <script>
         function Delete(id, elem) {
@@ -114,10 +142,79 @@
                 success: function(e) {
                     if (e.success) {
                         $("#addNew").modal("hide");
+                        $("#tagName").val("");
 
                         Swal.fire({
                             icon: "success",
                             title: "Etiket eklendi!"
+                        });
+
+                        LoadTags();
+                    }
+                    else {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Bir Sorun Oluştu!",
+                            text: e.message
+                        });
+                    }
+                },
+                error: function(e) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Bir Sorun Oluştu!",
+                        text: "Bir şeyler ters gitti!"
+                    });
+                }
+            })
+        }
+
+        function Update(id){
+            $.ajax({
+                url: "/ManagementPanel/PortfolioTags/GetTag/" + id,
+                type: "GET",
+                success: function(e){
+                    if(e.success){
+                        $("#uId").val(e.data["id"]);
+                        $("#uTagName").val(e.data["name"]);
+                        $("#updateTitle").html("Etiket Güncelle (" + e.data["name"] + ")");
+
+                        $("#update").modal("show");
+                    }
+                    else{
+                        Swal.fire({
+                            icon: "error",
+                            title: "Bir Sorun Oluştu!",
+                            text: e.message
+                        });
+                    }
+                },
+                error: function(){
+                    Swal.fire({
+                        icon: "error",
+                        title: "Bir Sorun Oluştu!"
+                    });
+                }
+            });
+        }
+
+        function SaveUpdate() {
+            var tName = $("#uTagName").val();
+            var tagId = $("#uId").val();
+
+            $.ajax({
+                url: "/ManagementPanel/PortfolioTags/Update/" + tagId,
+                type: "POST",
+                data: { tagName: tName },
+                success: function(e) {
+                    if (e.success) {
+                        $("#update").modal("hide");
+                        $("#uTagName").val("");
+                        $("#uId").val("");
+
+                        Swal.fire({
+                            icon: "success",
+                            title: "Etiket düzenlendi!"
                         });
 
                         LoadTags();
