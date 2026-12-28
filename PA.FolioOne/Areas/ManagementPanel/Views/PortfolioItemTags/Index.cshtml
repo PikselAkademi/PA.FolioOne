@@ -7,11 +7,13 @@
         ViewData["Tags"] as List<PortfolioTag> ?? new List<PortfolioTag>();
 }
 
+<input type="hidden" id="iId" value="@Model.Id" />
+
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
         <h5 class="mb-0">Etiketler (@(Model.Title))</h5>
 
-        <div class="float-end">
+        <div class="float-end d-flex align-items-center gap-2">
             <select class="form-select" id="sTag">
                 <option value="0">Seçiniz...</option>
                 @foreach (var item in allTags)
@@ -23,7 +25,7 @@
                 }
             </select>
 
-            <button class="btn btn-primary" onclick="">Ekle</button>
+            <button class="btn btn-primary" onclick="Add()">Ekle</button>
         </div>
     </div>
     <div class="card-body">
@@ -57,6 +59,34 @@
 
 @section Scripts {
     <script>
+
+        function Add() {
+            $.ajax({
+                url: "/ManagementPanel/PortfolioItemTags/AddTag",
+                type: "POST",
+                data: {
+                    itemId: $("#iId").val(),
+                    tagId: $("#sTag").val(),
+                },
+                success: function(e){
+                    if(e.success){
+                        window.location.reload();
+                    }
+                    else{
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Bir Sorun Oluştu!',
+                        });
+                    }
+                },
+                error: function(){
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Bir Sorun Oluştu!',
+                    });
+                }
+            });
+        }
 
     </script>
 }
