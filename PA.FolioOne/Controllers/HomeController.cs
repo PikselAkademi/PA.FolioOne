@@ -1,14 +1,34 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using PA.FolioOne.Models;
+using PA.FolioOne.Models.Entities;
+using PA.FolioOne.Models.ViewModels;
 using System.Diagnostics;
 
 namespace PA.FolioOne.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
+    private readonly FolioOneDbContext _context;
+
+    public HomeController(FolioOneDbContext context)
     {
-        return View();
+        _context = context;
+    }
+
+    public async Task<IActionResult> Index()
+    {
+        IndexVM model = new IndexVM();
+        model.Page = await _context.HomePages
+            .AsNoTracking()
+            .FirstOrDefaultAsync() ?? new HomePage();
+
+        model.Links = await _context.SocialLinks
+            .AsNoTracking()
+            .OrderBy(x => x.Order)
+            .ToListAsync();
+
+        return View(model);
     }
 
     public IActionResult About()
@@ -53,4 +73,15 @@ public class HomeController : Controller
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+
+
+    public IActionResult Test()
+    {
+        return View(new PageTest());
+    }
+}
+
+public class PageTest
+{
+    public string Title { get; set; } = "Hello World";
 }

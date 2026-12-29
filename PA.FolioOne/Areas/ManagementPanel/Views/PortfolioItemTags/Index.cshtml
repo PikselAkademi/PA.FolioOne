@@ -88,5 +88,33 @@
             });
         }
 
+        function Delete(id) {
+            $.ajax({
+                url: "/ManagementPanel/PortfolioItemTags/RemoveTag",
+                type: "POST",
+                data: {
+                    itemId: $("#iId").val(),
+                    tagId: id,
+                },
+                success: function(e) {
+                    if (e.success) {
+                        window.location.reload();
+                    }
+                    else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Bir Sorun Oluştu!',
+                        });
+                    }
+                },
+                error: function() {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Bir Sorun Oluştu!',
+                    });
+                }
+            });
+        }
+
     </script>
 }
