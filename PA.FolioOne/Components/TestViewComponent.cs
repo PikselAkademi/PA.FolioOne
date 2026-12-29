@@ -4,9 +4,15 @@ namespace PA.FolioOne.Components
 {
     public class TestViewComponent : ViewComponent
     {
-        public IViewComponentResult Invoke()
+        public async Task<IViewComponentResult> InvokeAsync()
         {
-            return View();
+            return View(new ComponentTest());
         }
+    }
+
+    public class ComponentTest
+    {
+        public string Title { get; set; } = "Piksel";
+        public string Description { get; set; } = "Hello World!";
     }
 }
