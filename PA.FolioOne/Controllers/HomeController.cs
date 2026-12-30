@@ -37,38 +37,76 @@ public class HomeController : Controller
             .AsNoTracking()
             .FirstOrDefaultAsync() ?? new AboutPage();
 
-        model.SkillCards = await _context.SkillCards
-            .AsNoTracking()
-            .OrderBy(x => x.Order)
-            .ToListAsync() ?? new List<SkillCard>();
+        if (model.ShowSkillCards)
+            model.SkillCards = await _context.SkillCards
+                .AsNoTracking()
+                .OrderBy(x => x.Order)
+                .ToListAsync() ?? new List<SkillCard>();
 
-        model.TimeLines = await _context.TimeLines
-            .AsNoTracking()
-            .OrderBy(x => x.Date)
-            .ToListAsync() ?? new List<TimeLine>();
+        if (model.ShowTimeLine)
+            model.TimeLines = await _context.TimeLines
+                .AsNoTracking()
+                .OrderBy(x => x.Date)
+                .ToListAsync() ?? new List<TimeLine>();
 
-        model.AboutBadges = await _context.AboutBadges
-            .AsNoTracking()
-            .OrderBy(x => x.Order)
-            .ToListAsync() ?? new List<AboutBadge>();
+        if (model.ShowBadges)
+            model.AboutBadges = await _context.AboutBadges
+                .AsNoTracking()
+                .OrderBy(x => x.Order)
+                .ToListAsync() ?? new List<AboutBadge>();
 
-        model.Skills = await _context.Skills
-            .AsNoTracking()
-            .OrderBy(x => x.Order)
-            .ToListAsync() ?? new List<Skill>();
+        if (model.ShowSkills)
+            model.Skills = await _context.Skills
+                .AsNoTracking()
+                .OrderBy(x => x.Order)
+                .ToListAsync() ?? new List<Skill>();
 
-        model.Testimonials = await _context.Testimonials
-            .AsNoTracking()
-            .OrderBy(x => x.Order)
-            .ToListAsync() ?? new List<Testimonial>();
+        if (model.ShowTestimonials)
+            model.Testimonials = await _context.Testimonials
+                .AsNoTracking()
+                .OrderBy(x => x.Order)
+                .ToListAsync() ?? new List<Testimonial>();
 
 
         return View(model);
     }
 
-    public IActionResult Contact()
+    public async Task<IActionResult> Contact()
     {
-        return View();
+        var model = await _context.ContactPages
+            .AsNoTracking()
+            .FirstOrDefaultAsync() ?? new ContactPage();
+
+        return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> SendMessage(
+        string name,
+        string email,
+        string subject,
+        string message)
+    {
+        string errorMessage = string.Empty;
+
+        if (string.IsNullOrWhiteSpace(name) ||
+            string.IsNullOrWhiteSpace(email) ||
+            string.IsNullOrWhiteSpace(subject) ||
+            string.IsNullOrWhiteSpace(message))
+        {
+            errorMessage = true switch
+            {
+                _ when string.IsNullOrWhiteSpace(name) => "Ad soyad giriniz!",
+                _ when string.IsNullOrWhiteSpace(email) => "Email adresi giriniz!",
+                _ when string.IsNullOrWhiteSpace(subject) => "Konu giriniz!",
+                _ when string.IsNullOrWhiteSpace(message) => "Mesaj giriniz!",
+                _ => "Lütfen tüm alanları doldurunuz!"
+            };
+
+            return Json(new { Success = false, Message = errorMessage });
+        }
+
+
     }
 
     public IActionResult Portfolio()
@@ -81,9 +119,38 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult Resume()
+    public async Task<IActionResult> Resume()
     {
-        return View();
+        var model = new ResumeVM();
+
+        model.Page = await _context.ResumePages
+            .AsNoTracking()
+            .FirstOrDefaultAsync() ?? new ResumePage();
+
+        model.Categories = await _context.ResumeCategories
+            .AsNoTracking()
+            .OrderBy(x => x.Order)
+            .Include(x => x.Items.OrderBy(z => z.StartDate))
+            .Include(x => x.Skills.OrderBy(z => z.Order))
+            .AsSplitQuery()
+            .ToListAsync() ?? new List<ResumeCategory>();
+
+        //foreach (var category in model.Categories)
+        //{
+        //    await _context.Entry(category)
+        //        .Collection(x => x.Items)
+        //        .Query()
+        //        .OrderBy(x => x.StartDate)
+        //        .LoadAsync();
+
+        //    await _context.Entry(category)
+        //        .Collection(x => x.Skills)
+        //        .Query()
+        //        .OrderBy(x => x.Order)
+        //        .LoadAsync();
+        //}
+
+        return View(model);
     }
 
     public IActionResult Services()
