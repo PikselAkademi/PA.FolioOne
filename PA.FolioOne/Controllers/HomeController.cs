@@ -31,9 +31,39 @@ public class HomeController : Controller
         return View(model);
     }
 
-    public IActionResult About()
+    public async Task<IActionResult> About()
     {
-        return View();
+        var model = await _context.AboutPages
+            .AsNoTracking()
+            .FirstOrDefaultAsync() ?? new AboutPage();
+
+        model.SkillCards = await _context.SkillCards
+            .AsNoTracking()
+            .OrderBy(x => x.Order)
+            .ToListAsync() ?? new List<SkillCard>();
+
+        model.TimeLines = await _context.TimeLines
+            .AsNoTracking()
+            .OrderBy(x => x.Date)
+            .ToListAsync() ?? new List<TimeLine>();
+
+        model.AboutBadges = await _context.AboutBadges
+            .AsNoTracking()
+            .OrderBy(x => x.Order)
+            .ToListAsync() ?? new List<AboutBadge>();
+
+        model.Skills = await _context.Skills
+            .AsNoTracking()
+            .OrderBy(x => x.Order)
+            .ToListAsync() ?? new List<Skill>();
+
+        model.Testimonials = await _context.Testimonials
+            .AsNoTracking()
+            .OrderBy(x => x.Order)
+            .ToListAsync() ?? new List<Testimonial>();
+
+
+        return View(model);
     }
 
     public IActionResult Contact()
